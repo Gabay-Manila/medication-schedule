@@ -1,0 +1,18 @@
+{
+  "name": "お薬タイムライン",
+  "short_name": "お薬時間割",
+  "description": "端末内ローカル保存で安心の服薬時間割・通知管理PWA",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#EFEAE0",
+  "theme_color": "#2B2926",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%232B2926'/%3E%3Crect x='104' y='184' width='304' height='144' rx='72' transform='rotate(-35 256 256)' fill='%23EFEAE0'/%3E%3Cpath d='M208 288 L304 224 L368 312 A72 72 0 0 1 272 376 Z' fill='%232E8B76'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
