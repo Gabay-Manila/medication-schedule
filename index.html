@@ -2,28 +2,33 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>お薬タイムライン｜服薬時間割・通知管理</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#2B2926">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="お薬タイムライン">
+  <title>お薬タイムライン｜服薬スケジュール・ローカル管理</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%232B2926'/%3E%3Crect x='26' y='46' width='76' height='36' rx='18' transform='rotate(-35 64 64)' fill='%23EFEAE0'/%3E%3Cpath d='M52 72 L76 56 L92 78 A18 18 0 0 1 68 94 Z' fill='%232E8B76'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%232B2926'/%3E%3Crect x='26' y='46' width='76' height='36' rx='18' transform='rotate(-35 64 64)' fill='%23EFEAE0'/%3E%3Cpath d='M52 72 L76 56 L92 78 A18 18 0 0 1 68 94 Z' fill='%232E8B76'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-cream: #F8F6F0;
-      --card-white: #FFFFFF;
-      --sumi-ink: #222222;
-      --sumi-sub: #5A5A5A;
-      --border-soft: #E2DDD2;
-      --accent-indigo: #2B4C65;
-      --accent-indigo-light: #EBF1F5;
-      --accent-matcha: #3B6E52;
-      --accent-matcha-light: #EAF3EE;
-      --accent-amber: #B86B11;
-      --accent-amber-light: #FDF4E7;
-      --accent-crimson: #A83232;
-      --accent-crimson-light: #FBEAEA;
-      --shadow-sm: 0 2px 8px rgba(34, 34, 34, 0.06);
-      --shadow-md: 0 6px 20px rgba(34, 34, 34, 0.12);
+      --bg-cream: #EFEAE0;
+      --card-white: #FAF8F4;
+      --sumi-ink: #2B2926;
+      --sumi-sub: #5E5A53;
+      --border-soft: #DCD5C7;
+      --accent-calamansi: #2E8B76;
+      --accent-calamansi-light: #E4F2EE;
+      --accent-mango: #E08A34;
+      --accent-mango-light: #FDF1E4;
+      --accent-hibiscus: #D9637A;
+      --accent-hibiscus-light: #FCEBEF;
+      --shadow-sm: 0 2px 8px rgba(43, 41, 38, 0.06);
+      --shadow-md: 0 8px 24px rgba(43, 41, 38, 0.14);
       --radius-md: 12px;
       --radius-sm: 8px;
     }
@@ -32,6 +37,7 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
@@ -39,164 +45,22 @@
       background-color: var(--bg-cream);
       color: var(--sumi-ink);
       line-height: 1.6;
-      padding-bottom: 64px;
+      padding-bottom: 72px;
     }
 
     header {
-      background-color: var(--card-white);
-      border-bottom: 1px solid var(--border-soft);
-      padding: 16px 20px;
+      background-color: var(--sumi-ink);
+      color: var(--bg-cream);
+      padding: 14px 18px;
       position: sticky;
       top: 0;
       z-index: 100;
-      box-shadow: var(--shadow-sm);
+      border-bottom: 3px solid var(--accent-calamansi);
     }
 
     .header-inner {
-      max-width: 820px;
+      max-width: 840px;
       margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .brand-title {
-      font-family: 'Shippori Mincho', serif;
-      font-size: 1.35rem;
-      font-weight: 700;
-      color: var(--sumi-ink);
-      letter-spacing: 0.03em;
-    }
-
-    .brand-sub {
-      font-size: 0.78rem;
-      color: var(--sumi-sub);
-    }
-
-    .header-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    button {
-      font-family: inherit;
-      cursor: pointer;
-      border: none;
-      border-radius: var(--radius-sm);
-      font-weight: 500;
-      transition: all 0.15s ease;
-    }
-
-    .btn-outline {
-      background: var(--card-white);
-      border: 1px solid var(--border-soft);
-      color: var(--sumi-ink);
-      padding: 7px 12px;
-      font-size: 0.85rem;
-    }
-
-    .btn-outline:hover {
-      background: var(--bg-cream);
-      border-color: var(--sumi-sub);
-    }
-
-    .btn-primary {
-      background: var(--accent-indigo);
-      color: #FFFFFF;
-      padding: 9px 16px;
-      font-size: 0.9rem;
-    }
-
-    .btn-primary:hover {
-      background: #1F394D;
-    }
-
-    .btn-matcha {
-      background: var(--accent-matcha);
-      color: #FFFFFF;
-      padding: 9px 16px;
-      font-size: 0.9rem;
-    }
-
-    .btn-matcha:hover {
-      background: #2D553F;
-    }
-
-    .btn-amber {
-      background: var(--accent-amber-light);
-      color: var(--accent-amber);
-      border: 1px solid #E8C79B;
-      padding: 8px 14px;
-      font-size: 0.86rem;
-      font-weight: 700;
-    }
-
-    .btn-amber:hover {
-      background: #F9E7CE;
-    }
-
-    .btn-danger {
-      background: var(--accent-crimson-light);
-      color: var(--accent-crimson);
-      border: 1px solid #E5B5B5;
-      padding: 6px 10px;
-      font-size: 0.8rem;
-    }
-
-    .btn-danger:hover {
-      background: #F6D6D6;
-    }
-
-    main {
-      max-width: 820px;
-      margin: 20px auto;
-      padding: 0 16px;
-    }
-
-    /* 次回予定バナー */
-    .next-banner {
-      background: var(--card-white);
-      border-left: 5px solid var(--accent-indigo);
-      border-radius: var(--radius-md);
-      padding: 16px 20px;
-      box-shadow: var(--shadow-sm);
-      margin-bottom: 16px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .next-banner-info .label {
-      font-size: 0.78rem;
-      color: var(--accent-indigo);
-      font-weight: 700;
-      letter-spacing: 0.05em;
-    }
-
-    .next-banner-info .value {
-      font-size: 1.15rem;
-      font-weight: 700;
-      margin-top: 2px;
-    }
-
-    .clock-display {
-      font-size: 0.85rem;
-      color: var(--sumi-sub);
-      margin-top: 2px;
-    }
-
-    /* パラセタモール基準時刻ワンタップ調整バー */
-    .quick-bar {
-      background: var(--accent-amber-light);
-      border: 1px solid #EED4B0;
-      border-radius: var(--radius-md);
-      padding: 12px 16px;
-      margin-bottom: 20px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -204,58 +68,229 @@
       gap: 10px;
     }
 
-    .quick-bar-text {
-      font-size: 0.88rem;
-      color: #6B3E08;
+    .brand-title {
+      font-family: 'Shippori Mincho', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
     }
 
-    /* タブナビゲーション */
-    .tabs {
+    .brand-sub {
+      font-size: 0.76rem;
+      color: #CFC9BE;
+    }
+
+    .header-actions {
       display: flex;
+      flex-wrap: wrap;
       gap: 6px;
-      border-bottom: 2px solid var(--border-soft);
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+
+    .btn-header {
+      background: #3D3A35;
+      color: var(--bg-cream);
+      border: 1px solid #57534C;
+      padding: 6px 11px;
+      font-size: 0.8rem;
+    }
+
+    .btn-header:hover {
+      background: #4E4A44;
+    }
+
+    .btn-primary {
+      background: var(--accent-calamansi);
+      color: #FFFFFF;
+      padding: 11px 18px;
+      font-size: 0.95rem;
+    }
+
+    .btn-primary:hover {
+      background: #24705F;
+    }
+
+    .btn-outline {
+      background: var(--card-white);
+      border: 1px solid var(--border-soft);
+      color: var(--sumi-ink);
+      padding: 8px 14px;
+      font-size: 0.88rem;
+    }
+
+    .btn-outline:hover {
+      background: #F2EDE4;
+    }
+
+    .btn-danger {
+      background: var(--accent-hibiscus-light);
+      color: #A63A50;
+      border: 1px solid #EBC0C9;
+      padding: 6px 10px;
+      font-size: 0.8rem;
+    }
+
+    main {
+      max-width: 840px;
+      margin: 18px auto;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* ローカル保存・状態バー */
+    .status-strip {
+      background: var(--card-white);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.84rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .local-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--accent-calamansi);
+      font-weight: 700;
+    }
+
+    .live-clock {
+      color: var(--sumi-sub);
+      font-weight: 500;
+    }
+
+    /* セクション見出し */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: 'Shippori Mincho', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .count-pill {
+      font-family: 'Zen Kaku Gothic New', sans-serif;
+      font-size: 0.78rem;
+      background: var(--sumi-ink);
+      color: var(--bg-cream);
+      padding: 2px 9px;
+      border-radius: 99px;
+    }
+
+    /* まっさら状態（エンプティステート） */
+    .empty-state {
+      background: var(--card-white);
+      border: 2px dashed var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 36px 20px;
+      text-align: center;
+    }
+
+    .empty-state h2 {
+      font-family: 'Shippori Mincho', serif;
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+    }
+
+    .empty-state p {
+      font-size: 0.9rem;
+      color: var(--sumi-sub);
       margin-bottom: 20px;
     }
 
-    .tab-btn {
-      background: transparent;
-      color: var(--sumi-sub);
-      padding: 10px 18px;
-      font-size: 0.95rem;
-      font-weight: 700;
-      border-radius: var(--radius-sm) var(--radius-sm) 0 0;
-      position: relative;
-      bottom: -2px;
-      border-bottom: 2px solid transparent;
+    /* 登録中の薬カード一覧 */
+    .med-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 12px;
     }
 
-    .tab-btn.active {
-      color: var(--accent-indigo);
+    .med-card {
       background: var(--card-white);
       border: 1px solid var(--border-soft);
-      border-bottom: 2px solid var(--card-white);
+      border-top: 4px solid var(--accent-calamansi);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
     }
 
-    .tab-panel {
-      display: none;
+    .med-card.ended {
+      border-top-color: #9E988E;
+      opacity: 0.7;
     }
 
-    .tab-panel.active {
-      display: block;
+    .med-card-name {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 4px;
     }
 
-    /* タイムラインカード */
+    .med-rule-tag {
+      display: inline-block;
+      background: var(--accent-calamansi-light);
+      color: var(--accent-calamansi);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 5px;
+      margin-bottom: 6px;
+    }
+
+    .med-card-detail {
+      font-size: 0.84rem;
+      color: var(--sumi-sub);
+      line-height: 1.5;
+    }
+
+    .med-card-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 6px;
+      padding-top: 8px;
+      border-top: 1px solid #EAE4D8;
+    }
+
+    /* 今日の時間割リスト */
     .timeline-list {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
     .slot-card {
       background: var(--card-white);
       border: 1px solid var(--border-soft);
       border-radius: var(--radius-md);
-      padding: 14px 18px;
+      padding: 14px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -264,12 +299,12 @@
     }
 
     .slot-card.is-next {
-      border: 2px solid var(--accent-indigo);
-      background: #FAFBFD;
+      border: 2px solid var(--accent-mango);
+      background: #FFFDF9;
     }
 
     .slot-card.is-taken {
-      background: #F4F5F2;
+      background: #ECE7DD;
       opacity: 0.78;
     }
 
@@ -277,24 +312,23 @@
       min-width: 78px;
       text-align: center;
       border-right: 1px solid var(--border-soft);
-      padding-right: 14px;
+      padding-right: 12px;
     }
 
     .slot-time {
       font-family: 'Shippori Mincho', serif;
       font-size: 1.45rem;
       font-weight: 700;
-      color: var(--sumi-ink);
     }
 
     .badge-next {
       display: inline-block;
-      background: var(--accent-indigo);
+      background: var(--accent-mango);
       color: #fff;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       padding: 2px 7px;
       border-radius: 99px;
-      margin-top: 4px;
+      margin-top: 2px;
     }
 
     .slot-meds {
@@ -304,19 +338,19 @@
       gap: 6px;
     }
 
-    .med-chip {
+    .slot-med-row {
       display: flex;
       flex-wrap: wrap;
       align-items: baseline;
       gap: 6px;
     }
 
-    .med-chip-name {
+    .slot-med-name {
       font-weight: 700;
       font-size: 1rem;
     }
 
-    .med-chip-meta {
+    .slot-med-note {
       font-size: 0.8rem;
       color: var(--sumi-sub);
       background: var(--bg-cream);
@@ -325,187 +359,69 @@
     }
 
     .btn-take {
-      min-width: 96px;
-      padding: 10px 14px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      background: var(--accent-indigo-light);
-      color: var(--accent-indigo);
-      border: 1px solid #C2D4E2;
+      min-width: 104px;
+      padding: 11px 14px;
+      font-size: 0.92rem;
+      background: var(--accent-calamansi-light);
+      color: var(--accent-calamansi);
+      border: 1px solid #B7D9D0;
     }
 
     .btn-take:hover {
-      background: var(--accent-indigo);
+      background: var(--accent-calamansi);
       color: #fff;
     }
 
     .btn-take.taken {
-      background: var(--accent-matcha);
+      background: var(--accent-calamansi);
       color: #fff;
-      border-color: var(--accent-matcha);
+      border-color: var(--accent-calamansi);
     }
 
-    /* カード・フォーム一般 */
-    .panel-card {
+    /* 下部サブメニュー（履歴・バックアップ） */
+    .utility-box {
       background: var(--card-white);
       border: 1px solid var(--border-soft);
       border-radius: var(--radius-md);
-      padding: 20px;
-      margin-bottom: 20px;
+      padding: 16px;
       box-shadow: var(--shadow-sm);
     }
 
-    .panel-title {
-      font-family: 'Shippori Mincho', serif;
-      font-size: 1.15rem;
-      font-weight: 700;
-      margin-bottom: 14px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--border-soft);
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-    }
-
-    @media (max-width: 600px) {
-      .form-grid {
-        grid-template-columns: 1fr;
-      }
-      .slot-card {
-        flex-direction: column;
-        align-items: stretch;
-      }
-      .slot-time-box {
-        border-right: none;
-        border-bottom: 1px solid var(--border-soft);
-        padding-right: 0;
-        padding-bottom: 8px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-      }
-    }
-
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .form-group.full {
-      grid-column: 1 / -1;
-    }
-
-    label {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--sumi-ink);
-    }
-
-    input[type="text"],
-    input[type="time"],
-    input[type="date"],
-    input[type="number"],
-    select {
-      padding: 9px 11px;
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-sm);
-      font-family: inherit;
-      font-size: 0.95rem;
-      background: #FDFCFA;
-      color: var(--sumi-ink);
-    }
-
-    .fixed-times-row {
+    .utility-buttons {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      align-items: center;
+      margin-top: 10px;
     }
 
-    .time-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--accent-indigo-light);
-      color: var(--accent-indigo);
-      padding: 4px 10px;
-      border-radius: 6px;
-      font-weight: 700;
-      font-size: 0.9rem;
+    .history-list {
+      margin-top: 12px;
+      border-top: 1px solid var(--border-soft);
+      padding-top: 10px;
+      max-height: 240px;
+      overflow-y: auto;
     }
 
-    .time-tag button {
-      background: none;
-      color: var(--accent-indigo);
-      font-weight: 700;
-      padding: 0 2px;
-    }
-
-    .weekday-selector {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .weekday-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      background: var(--bg-cream);
-      border: 1px solid var(--border-soft);
-      padding: 5px 10px;
-      border-radius: 6px;
-      font-size: 0.85rem;
-      font-weight: 500;
-      cursor: pointer;
-    }
-
-    .rule-item {
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-sm);
-      padding: 12px 14px;
-      margin-bottom: 10px;
+    .history-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      background: #FCFBF9;
+      padding: 7px 0;
+      border-bottom: 1px solid #EAE4D8;
+      font-size: 0.86rem;
     }
 
-    .rule-meta {
-      font-size: 0.83rem;
-      color: var(--sumi-sub);
-      margin-top: 3px;
-    }
-
-    /* 履歴リスト */
-    .history-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--border-soft);
-      font-size: 0.9rem;
-    }
-
-    .history-item:last-child {
-      border-bottom: none;
-    }
-
-    /* モーダル・トースト */
+    /* 登録・編集モーダル */
     .modal-backdrop {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(20, 20, 20, 0.55);
+      background: rgba(30, 28, 25, 0.6);
       z-index: 300;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 14px;
+      overflow-y: auto;
     }
 
     .modal-backdrop.open {
@@ -515,35 +431,128 @@
     .modal-box {
       background: var(--card-white);
       border-radius: var(--radius-md);
-      max-width: 440px;
+      max-width: 520px;
       width: 100%;
-      padding: 24px;
+      padding: 22px;
       box-shadow: var(--shadow-md);
-      border-top: 6px solid var(--accent-indigo);
-    }
-
-    .modal-box.warn {
-      border-top-color: var(--accent-crimson);
+      border-top: 5px solid var(--accent-calamansi);
+      max-height: 92vh;
+      overflow-y: auto;
     }
 
     .modal-title {
       font-family: 'Shippori Mincho', serif;
       font-size: 1.25rem;
       font-weight: 700;
-      margin-bottom: 10px;
+      margin-bottom: 14px;
     }
 
-    .modal-body {
-      font-size: 0.95rem;
+    .form-group {
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    input[type="text"],
+    input[type="time"],
+    input[type="date"],
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.96rem;
+      background: #fff;
       color: var(--sumi-ink);
-      margin-bottom: 18px;
-      line-height: 1.65;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--accent-calamansi);
+    }
+
+    .preset-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip-btn {
+      background: #EFEAE0;
+      color: var(--sumi-ink);
+      border: 1px solid var(--border-soft);
+      padding: 6px 10px;
+      font-size: 0.82rem;
+    }
+
+    .chip-btn.active {
+      background: var(--accent-calamansi-light);
+      border-color: var(--accent-calamansi);
+      color: var(--accent-calamansi);
+    }
+
+    .time-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .time-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--sumi-ink);
+      color: var(--bg-cream);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .time-tag button {
+      background: none;
+      color: #fff;
+      padding: 0 2px;
+    }
+
+    .inline-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .weekday-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .weekday-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #EFEAE0;
+      padding: 5px 9px;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      cursor: pointer;
     }
 
     .modal-actions {
       display: flex;
       justify-content: flex-end;
       gap: 10px;
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-soft);
     }
 
     .toast {
@@ -559,12 +568,28 @@
       box-shadow: var(--shadow-md);
       z-index: 400;
       transition: transform 0.25s ease;
-      max-width: 90vw;
+      max-width: 92vw;
       text-align: center;
     }
 
     .toast.show {
       transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 600px) {
+      .slot-card {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .slot-time-box {
+        border-right: none;
+        border-bottom: 1px solid var(--border-soft);
+        padding-right: 0;
+        padding-bottom: 8px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
     }
   </style>
 </head>
@@ -574,679 +599,463 @@
   <div class="header-inner">
     <div>
       <div class="brand-title">お薬タイムライン</div>
-      <div class="brand-sub">定時・間隔服薬スケジュール＆通知管理</div>
+      <div class="brand-sub">端末内ローカル保存・オフライン対応</div>
     </div>
     <div class="header-actions">
-      <button type="button" class="btn-outline" id="btn-sound" onclick="toggleSound()">🔔 音: ON (437Hz)</button>
-      <button type="button" class="btn-outline" id="btn-notify" onclick="requestNotificationPermission()">通知を許可</button>
-      <button type="button" class="btn-outline" onclick="exportToICS()">📅 Googleカレンダー用(.ics)出力</button>
+      <button type="button" class="btn-header" id="btn-sound" onclick="toggleSound()">🔔 音: ON</button>
+      <button type="button" class="btn-header" id="btn-notify" onclick="requestNotify()">通知許可</button>
+      <button type="button" class="btn-header" onclick="exportToICS()">📅 カレンダー出力</button>
     </div>
   </div>
 </header>
 
 <main>
-  <!-- 次回予定バナー -->
-  <section class="next-banner">
-    <div class="next-banner-info">
-      <div class="label">次の服薬予定</div>
-      <div class="value" id="next-dose-summary">読み込み中...</div>
-      <div class="clock-display" id="live-clock">--:--:--</div>
+  <!-- ローカル保存＆時計バー -->
+  <div class="status-strip">
+    <span class="local-badge">🔒 この端末のブラウザ内だけに保存（外部送信なし）</span>
+    <span class="live-clock" id="live-clock">--:--:--</span>
+  </div>
+
+  <!-- 1. 登録中の薬カード一覧 -->
+  <section>
+    <div class="section-header">
+      <h2 class="section-title">登録している薬 <span class="count-pill" id="med-count">0件</span></h2>
+      <button type="button" class="btn-primary" onclick="openMedModal()">＋ 薬を追加する</button>
     </div>
-    <div>
-      <button type="button" class="btn-matcha" id="btn-mark-next" onclick="markNextDoseTaken()">✓ 次の薬を服用済にする</button>
-    </div>
+    <div id="med-cards-container"></div>
   </section>
 
-  <!-- パラセタモール基準時刻ワンタップ調整バー -->
-  <section class="quick-bar" id="paracetamol-quick-bar">
-    <div class="quick-bar-text">
-      <strong>Paracetamol（6時間おき）</strong>を朝6時以外に飲んだ場合、今飲んだ時刻から6時間おきの予定へ自動スライドします。
+  <!-- 2. 今日の時間割 -->
+  <section id="today-section">
+    <div class="section-header">
+      <h2 class="section-title">今日の飲む時間割 <span class="count-pill" id="today-date-label">--/--</span></h2>
     </div>
-    <button type="button" class="btn-amber" onclick="shiftParacetamolToNow()">今飲んだ時刻から6h毎に設定</button>
-  </section>
-
-  <!-- タブ切替 -->
-  <nav class="tabs" role="tablist">
-    <button type="button" class="tab-btn active" data-tab="today" onclick="switchTab('today')">今日の時間割</button>
-    <button type="button" class="tab-btn" data-tab="manage" onclick="switchTab('manage')">薬の追加・設定</button>
-    <button type="button" class="tab-btn" data-tab="history" onclick="switchTab('history')">服用履歴</button>
-  </nav>
-
-  <!-- タブ1: 今日の時間割 -->
-  <section id="tab-today" class="tab-panel active">
     <div id="timeline-container" class="timeline-list"></div>
   </section>
 
-  <!-- タブ2: 薬の追加・設定 -->
-  <section id="tab-manage" class="tab-panel">
-    <div class="panel-card">
-      <h2 class="panel-title">新しい服薬ルールを追加</h2>
-      <form id="add-med-form" onsubmit="handleAddRule(event)">
-        <div class="form-grid">
-          <div class="form-group">
-            <label for="med-name">薬の名前（必須）</label>
-            <input type="text" id="med-name" placeholder="例: Paracetamol 500mg" required>
-          </div>
-          <div class="form-group">
-            <label for="med-note">メモ・用量</label>
-            <input type="text" id="med-note" placeholder="例: 食後1錠 / 発熱・痛み時">
-          </div>
-
-          <div class="form-group">
-            <label for="med-type">スケジュール方式</label>
-            <select id="med-type" onchange="toggleRuleTypeInputs()">
-              <option value="fixed">固定時刻（毎日決まった時刻）</option>
-              <option value="interval">間隔指定（◯時間おき）</option>
-            </select>
-          </div>
-
-          <!-- 固定時刻入力エリア -->
-          <div class="form-group" id="fixed-input-group">
-            <label>服用時刻（複数追加可）</label>
-            <div class="fixed-times-row">
-              <input type="time" id="fixed-time-picker" value="08:00">
-              <button type="button" class="btn-outline" onclick="addFixedTimeTag()">＋ 時刻追加</button>
-            </div>
-            <div class="fixed-times-row" id="fixed-times-tags" style="margin-top:6px;"></div>
-          </div>
-
-          <!-- 間隔指定入力エリア -->
-          <div class="form-group" id="interval-input-group" style="display:none;">
-            <label for="med-base-time">初回基準時刻 と 間隔</label>
-            <div class="fixed-times-row">
-              <input type="time" id="med-base-time" value="06:00">
-              <select id="med-interval-hours">
-                <option value="4">4時間おき</option>
-                <option value="6" selected>6時間おき</option>
-                <option value="8">8時間おき</option>
-                <option value="12">12時間おき</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label for="med-max-daily">1日の上限回数（空欄で自動計算）</label>
-            <input type="number" id="med-max-daily" min="1" max="12" placeholder="例: 4">
-          </div>
-
-          <div class="form-group">
-            <label>服用期間（任意）</label>
-            <div class="fixed-times-row">
-              <input type="date" id="med-start-date" title="開始日">
-              <span>〜</span>
-              <input type="date" id="med-end-date" title="終了日">
-            </div>
-          </div>
-
-          <div class="form-group full">
-            <label>対象曜日</label>
-            <div class="weekday-selector" id="weekday-selector">
-              <label class="weekday-label"><input type="checkbox" value="0" checked> 日</label>
-              <label class="weekday-label"><input type="checkbox" value="1" checked> 月</label>
-              <label class="weekday-label"><input type="checkbox" value="2" checked> 火</label>
-              <label class="weekday-label"><input type="checkbox" value="3" checked> 水</label>
-              <label class="weekday-label"><input type="checkbox" value="4" checked> 木</label>
-              <label class="weekday-label"><input type="checkbox" value="5" checked> 金</label>
-              <label class="weekday-label"><input type="checkbox" value="6" checked> 土</label>
-            </div>
-          </div>
-        </div>
-
-        <div style="margin-top:16px; display:flex; justify-content:flex-end;">
-          <button type="submit" class="btn-primary">スケジュールに登録する</button>
-        </div>
-      </form>
+  <!-- 3. 服用履歴・端末バックアップ -->
+  <section class="utility-box">
+    <div class="section-header" style="margin-bottom:4px;">
+      <h3 class="section-title" style="font-size:1.05rem;">記録とデータ管理</h3>
+      <button type="button" class="btn-outline" style="padding:5px 10px; font-size:0.8rem;" onclick="toggleHistoryView()">履歴を表示/非表示</button>
     </div>
-
-    <div class="panel-card">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-        <h2 class="panel-title" style="margin-bottom:0; border:none;">登録済みの服薬ルール</h2>
-        <button type="button" class="btn-outline" onclick="openResetConfirmModal()">初期処方に戻す</button>
-      </div>
-      <div id="rules-list-container"></div>
+    <p style="font-size:0.82rem; color:var(--sumi-sub);">機種変更や万が一に備えて、JSONファイルとして端末にバックアップできます。</p>
+    <div class="utility-buttons">
+      <button type="button" class="btn-outline" onclick="exportBackupJSON()">💾 バックアップ保存 (JSON)</button>
+      <label class="btn-outline" style="display:inline-flex; align-items:center; cursor:pointer;">
+        📂 バックアップ復元
+        <input type="file" accept=".json" onchange="importBackupJSON(event)" style="display:none;">
+      </label>
+      <button type="button" class="btn-danger" onclick="clearAllData()">全データ消去（白紙に戻す）</button>
     </div>
-  </section>
-
-  <!-- タブ3: 服用履歴 -->
-  <section id="tab-history" class="tab-panel">
-    <div class="panel-card">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-        <h2 class="panel-title" style="margin-bottom:0; border:none;">直近の服用記録</h2>
-        <button type="button" class="btn-danger" onclick="clearHistoryLogs()">履歴をクリア</button>
-      </div>
-      <div id="history-container"></div>
-    </div>
+    <div id="history-panel" class="history-list" style="display:none;"></div>
   </section>
 </main>
 
-<!-- アラーム通知モーダル -->
-<div class="modal-backdrop" id="alarm-modal">
+<!-- 薬の登録・編集モーダル -->
+<div class="modal-backdrop" id="med-modal">
   <div class="modal-box">
-    <div class="modal-title" id="alarm-modal-title">お薬の時間です</div>
-    <div class="modal-body" id="alarm-modal-body"></div>
+    <div class="modal-title" id="med-modal-title">新しい薬を登録する</div>
+    <form id="med-form" onsubmit="saveMedRule(event)">
+      <input type="hidden" id="edit-rule-id">
+
+      <div class="form-group">
+        <label for="med-name">1. 薬の名前（必須）</label>
+        <input type="text" id="med-name" placeholder="例: Telmisartan 40mg / パラセタモール" required autocomplete="off">
+      </div>
+
+      <div class="form-group">
+        <label for="med-dosage">2. 用量・飲み方のメモ（任意）</label>
+        <input type="text" id="med-dosage" placeholder="例: 1回1錠 / 食後 / 頓服" autocomplete="off">
+        <div class="preset-chips">
+          <button type="button" class="chip-btn" onclick="appendDosage('1回1錠')">1回1錠</button>
+          <button type="button" class="chip-btn" onclick="appendDosage('食後')">食後</button>
+          <button type="button" class="chip-btn" onclick="appendDosage('食前')">食前</button>
+          <button type="button" class="chip-btn" onclick="appendDosage('就寝前')">就寝前</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="med-schedule-type">3. 服薬の決まり</label>
+        <select id="med-schedule-type" onchange="updateScheduleTypeUI()">
+          <option value="fixed">毎日決まった時刻に飲む</option>
+          <option value="interval">一定の間隔（◯時間おき）で飲む</option>
+        </select>
+      </div>
+
+      <!-- 決まった時刻 -->
+      <div class="form-group" id="fixed-times-box">
+        <label>飲む時刻（複数追加できます）</label>
+        <div class="preset-chips" style="margin-bottom:6px;">
+          <button type="button" class="chip-btn" onclick="addTimeTag('07:00')">朝 07:00</button>
+          <button type="button" class="chip-btn" onclick="addTimeTag('12:00')">昼 12:00</button>
+          <button type="button" class="chip-btn" onclick="addTimeTag('19:00')">夜 19:00</button>
+          <button type="button" class="chip-btn" onclick="addTimeTag('22:00')">寝る前 22:00</button>
+        </div>
+        <div class="inline-row">
+          <input type="time" id="custom-time-input" value="08:00">
+          <button type="button" class="btn-outline" onclick="addCustomTimeTag()" style="white-space:nowrap;">＋ 時刻追加</button>
+        </div>
+        <div class="time-tags" id="selected-time-tags"></div>
+      </div>
+
+      <!-- 間隔指定 -->
+      <div class="form-group" id="interval-box" style="display:none;">
+        <label>開始基準時刻 と 飲む間隔</label>
+        <div class="inline-row">
+          <input type="time" id="interval-base-time" value="06:00">
+          <select id="interval-hours">
+            <option value="4">4時間おき（1日6回）</option>
+            <option value="6" selected>6時間おき（1日4回）</option>
+            <option value="8">8時間おき（1日3回）</option>
+            <option value="12">12時間おき（1日2回）</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="med-period-type">4. 服用期間</label>
+        <select id="med-period-type" onchange="updatePeriodTypeUI()">
+          <option value="ongoing">継続して飲む（終了日なし）</option>
+          <option value="limited">期間を決めて飲む（開始日〜終了日）</option>
+        </select>
+        <div class="inline-row" id="period-dates-box" style="display:none; margin-top:6px;">
+          <input type="date" id="med-start-date">
+          <span>〜</span>
+          <input type="date" id="med-end-date">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>5. 対象曜日</label>
+        <div class="weekday-row" id="weekday-checks">
+          <label class="weekday-item"><input type="checkbox" value="0" checked> 日</label>
+          <label class="weekday-item"><input type="checkbox" value="1" checked> 月</label>
+          <label class="weekday-item"><input type="checkbox" value="2" checked> 火</label>
+          <label class="weekday-item"><input type="checkbox" value="3" checked> 水</label>
+          <label class="weekday-item"><input type="checkbox" value="4" checked> 木</label>
+          <label class="weekday-item"><input type="checkbox" value="5" checked> 金</label>
+          <label class="weekday-item"><input type="checkbox" value="6" checked> 土</label>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-outline" onclick="closeMedModal()">キャンセル</button>
+        <button type="submit" class="btn-primary">保存する</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- アラームモーダル -->
+<div class="modal-backdrop" id="alarm-modal">
+  <div class="modal-box" style="border-top-color: var(--accent-mango);">
+    <div class="modal-title" id="alarm-title">⏰ お薬の時間です</div>
+    <div id="alarm-body" style="margin-bottom:16px; font-size:0.95rem;"></div>
     <div class="modal-actions">
       <button type="button" class="btn-outline" onclick="closeAlarmModal()">あとで</button>
-      <button type="button" class="btn-matcha" onclick="confirmModalDose()">今すぐ服用済にする</button>
+      <button type="button" class="btn-primary" onclick="confirmAlarmTaken()">飲んだ（記録する）</button>
     </div>
   </div>
 </div>
 
-<!-- 安全確認・汎用確認モーダル -->
-<div class="modal-backdrop" id="confirm-modal">
-  <div class="modal-box warn" id="confirm-modal-box">
-    <div class="modal-title" id="confirm-modal-title">確認</div>
-    <div class="modal-body" id="confirm-modal-body"></div>
-    <div class="modal-actions">
-      <button type="button" class="btn-outline" id="confirm-cancel-btn" onclick="closeConfirmModal()">キャンセル</button>
-      <button type="button" class="btn-primary" id="confirm-ok-btn">実行する</button>
-    </div>
-  </div>
-</div>
-
-<div class="toast" id="toast-msg"></div>
+<div class="toast" id="toast"></div>
 
 <script>
-  const STORAGE_KEY_V2 = 'med_app_state_v2';
-  const LEGACY_KEY_V1 = 'med_app_rules_v1';
+(function() {
+  'use strict';
 
-  // 初期スケジュール設定済み：
-  // 06:00：Omeprazole、Telmisartan、Cetirizine ＋ Paracetamol（1回目）
-  // 12:00：Paracetamol（2回目）
-  // 13:00：Butamirate citrate（1回目）
-  // 18:00：Paracetamol（3回目）
-  // 21:00：Butamirate citrate（2回目）
-  // 00:00：Paracetamol（4回目）
-  // 05:00：Butamirate citrate（3回目）
-  const DEFAULT_RULES = [
-    {
-      id: 'rule_morning_set',
-      name: 'Omeprazole、Telmisartan、Cetirizine',
-      note: '毎朝6時の定時薬（3剤同時）',
-      type: 'fixed',
-      times: ['06:00'],
-      intervalHours: 24,
-      baseTime: '06:00',
-      maxDaily: 1,
-      daysOfWeek: [0, 1, 2, 3, 4, 5, 6],
-      startDate: '',
-      endDate: ''
-    },
-    {
-      id: 'rule_paracetamol',
-      name: 'Paracetamol',
-      note: '6時間おき（1日4回）',
-      type: 'interval',
-      times: [],
-      intervalHours: 6,
-      baseTime: '06:00',
-      maxDaily: 4,
-      daysOfWeek: [0, 1, 2, 3, 4, 5, 6],
-      startDate: '',
-      endDate: ''
-    },
-    {
-      id: 'rule_butamirate',
-      name: 'Butamirate citrate',
-      note: '13:00開始・8時間おき（1日3回）',
-      type: 'interval',
-      times: [],
-      intervalHours: 8,
-      baseTime: '13:00',
-      maxDaily: 3,
-      daysOfWeek: [0, 1, 2, 3, 4, 5, 6],
-      startDate: '',
-      endDate: ''
-    }
-  ];
+  // まっさらスタート用の新しいローカルストレージキー
+  const STORAGE_KEY = 'kusuri_timeline_clean_v1';
 
-  let appState = {
-    rules: [],
-    takenMap: {},
-    historyLogs: [],
-    soundEnabled: true
+  let state = {
+    rules: [],       // 初期状態は空（まっさら）
+    takenMap: {},    // { 'YYYY-MM-DD': { 'HH:MM|ruleId': timestamp } }
+    logs: [],        // 服用履歴
+    sound: true
   };
 
-  let pendingFixedTimes = ['08:00'];
-  let activeAlarmSlot = null;
+  let formTimes = [];
+  let activeAlarmTime = null;
   let lastNotifiedKey = '';
-  let lastRenderKey = '';
-  let sharedAudioCtx = null;
-  let confirmCallback = null;
+  let lastMinuteKey = '';
+  let audioCtx = null;
 
-  function cloneDefaultRules() {
-    return JSON.parse(JSON.stringify(DEFAULT_RULES));
+  // Service Worker 登録（ローカル・オフライン動作）
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
   }
 
-  // 初期化と旧データ(v1)自動マイグレーション
   function loadState() {
     try {
-      const savedV2 = localStorage.getItem(STORAGE_KEY_V2);
-      if (savedV2) {
-        const parsed = JSON.parse(savedV2);
-        appState = {
-          rules: Array.isArray(parsed.rules) && parsed.rules.length > 0 ? parsed.rules : cloneDefaultRules(),
-          takenMap: parsed.takenMap || {},
-          historyLogs: Array.isArray(parsed.historyLogs) ? parsed.historyLogs : [],
-          soundEnabled: parsed.soundEnabled !== false
-        };
-        return;
-      }
-
-      const legacyV1 = localStorage.getItem(LEGACY_KEY_V1);
-      if (legacyV1) {
-        const oldRules = JSON.parse(legacyV1);
-        if (Array.isArray(oldRules) && oldRules.length > 0) {
-          appState.rules = oldRules.map((r, idx) => ({
-            id: r.id || 'migrated_' + idx + '_' + Date.now(),
-            name: r.name || '名称未設定の薬',
-            note: r.note || '',
-            type: r.type === 'interval' ? 'interval' : 'fixed',
-            times: r.type === 'fixed' ? [r.baseTime || '08:00'] : [],
-            intervalHours: Number(r.intervalHours) || 6,
-            baseTime: r.baseTime || '06:00',
-            maxDaily: r.type === 'interval' ? Math.floor(24 / (Number(r.intervalHours) || 6)) : 1,
-            daysOfWeek: [0, 1, 2, 3, 4, 5, 6],
-            startDate: '',
-            endDate: ''
-          }));
-          saveState();
-          localStorage.removeItem(LEGACY_KEY_V1);
-          showToast('旧バージョンの服薬データを自動引き継ぎしました');
-          return;
-        }
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        state.rules = Array.isArray(parsed.rules) ? parsed.rules : [];
+        state.takenMap = parsed.takenMap || {};
+        state.logs = Array.isArray(parsed.logs) ? parsed.logs : [];
+        state.sound = parsed.sound !== false;
       }
     } catch (e) {
-      console.warn('State load fallback:', e);
+      console.warn('Load failed:', e);
     }
-
-    appState.rules = cloneDefaultRules();
-    saveState();
   }
 
   function saveState() {
     try {
-      localStorage.setItem(STORAGE_KEY_V2, JSON.stringify(appState));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch (e) {
-      console.warn('保存に失敗しました:', e);
+      showToast('端末への保存に失敗しました');
     }
   }
 
-  function formatDateKey(dateObj) {
-    const y = dateObj.getFullYear();
-    const m = String(dateObj.getMonth() + 1).padStart(2, '0');
-    const d = String(dateObj.getDate()).padStart(2, '0');
-    return `${y}-${m}-${d}`;
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(el._t);
+    el._t = setTimeout(() => el.classList.remove('show'), 3000);
   }
 
-  // 服用記録は「時刻＋ルールID」単位で保持（同時刻の別の薬を巻き込まない）
-  // 旧形式（時刻のみのキー）は、その時刻の全薬が服用済として扱う
-  function itemKey(time, ruleId) { return `${time}|${ruleId}`; }
-  function isItemTaken(day, time, ruleId) { return !!(day[itemKey(time, ruleId)] || day[time]); }
-  function pendingItems(slot, day) { return slot.items.filter(i => !isItemTaken(day, slot.time, i.ruleId)); }
-  function isSlotDone(slot, day) { return pendingItems(slot, day).length === 0; }
+  function escapeHtml(s) {
+    return String(s || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
 
-  function ruleTimes(rule) {
-    const out = [];
-    if (rule.type === 'fixed') {
-      const list = Array.isArray(rule.times) && rule.times.length > 0 ? rule.times : ['08:00'];
-      const limited = rule.maxDaily ? list.slice(0, rule.maxDaily) : list;
-      limited.forEach((t, idx) => {
+  function todayStr(d = new Date()) {
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  }
+
+  // 437Hz チャイム
+  function play437Hz() {
+    if (!state.sound) return;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const now = audioCtx.currentTime;
+      [437, 549.49].forEach((freq, i) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now + i * 0.16);
+        gain.gain.setValueAtTime(0.001, now + i * 0.16);
+        gain.gain.exponentialRampToValueAtTime(0.16, now + i * 0.16 + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.16 + 0.45);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now + i * 0.16);
+        osc.stop(now + i * 0.16 + 0.5);
+      });
+    } catch (e) {}
+  }
+
+  window.toggleSound = function() {
+    state.sound = !state.sound;
+    saveState();
+    updateHeaderUI();
+    if (state.sound) play437Hz();
+    showToast(state.sound ? '通知音（437Hz）をONにしました' : '通知音をOFFにしました');
+  };
+
+  window.requestNotify = function() {
+    if (!('Notification' in window)) {
+      showToast('このブラウザは通知機能に対応していません');
+      return;
+    }
+    Notification.requestPermission().then(p => {
+      updateHeaderUI();
+      showToast(p === 'granted' ? 'ブラウザ通知を許可しました' : '通知が許可されませんでした');
+    });
+  };
+
+  function updateHeaderUI() {
+    document.getElementById('btn-sound').textContent = state.sound ? '🔔 音: ON' : '🔕 音: OFF';
+    const nBtn = document.getElementById('btn-notify');
+    if ('Notification' in window && Notification.permission === 'granted') {
+      nBtn.textContent = '✓ 通知ON';
+    }
+  }
+
+  // ルールから1日の服用時刻一覧を展開
+  function expandRuleTimes(rule) {
+    if (rule.scheduleType === 'fixed') {
+      return (rule.times || []).slice().sort().map((t, idx, arr) => {
         const [h, m] = t.split(':').map(Number);
-        out.push({ time: t, minutes: h * 60 + m, doseLabel: limited.length > 1 ? `${idx + 1}/${limited.length}回目` : '定時' });
+        return {
+          time: t,
+          minutes: h * 60 + m,
+          label: arr.length > 1 ? `${idx + 1}/${arr.length}回目` : '定時'
+        };
       });
     } else {
       const [bh, bm] = (rule.baseTime || '06:00').split(':').map(Number);
       const baseMin = bh * 60 + bm;
-      const stepMin = (Number(rule.intervalHours) || 6) * 60;
-      const naturalCount = Math.floor(1440 / stepMin);
-      const count = rule.maxDaily ? Math.min(rule.maxDaily, naturalCount) : naturalCount;
+      const step = (Number(rule.intervalHours) || 6) * 60;
+      const count = Math.floor(1440 / step);
+      const out = [];
       for (let i = 0; i < count; i++) {
-        const totalMin = (baseMin + i * stepMin) % 1440;
-        const hh = String(Math.floor(totalMin / 60)).padStart(2, '0');
-        const mm = String(totalMin % 60).padStart(2, '0');
-        out.push({ time: `${hh}:${mm}`, minutes: totalMin, doseLabel: `${i + 1}回目` });
+        const total = (baseMin + i * step) % 1440;
+        const hh = String(Math.floor(total / 60)).padStart(2, '0');
+        const mm = String(total % 60).padStart(2, '0');
+        out.push({
+          time: `${hh}:${mm}`,
+          minutes: total,
+          label: `${i + 1}/${count}回目（${rule.intervalHours}h毎）`
+        });
       }
-    }
-    return out;
-  }
-
-  function escapeHtml(str) {
-    return String(str)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;')
-      .replace(/'/g, '&#39;');
-  }
-
-  function showToast(msg) {
-    const el = document.getElementById('toast-msg');
-    el.textContent = msg;
-    el.classList.add('show');
-    clearTimeout(el._timer);
-    el._timer = setTimeout(() => el.classList.remove('show'), 3200);
-  }
-
-  // 437Hz Web Audio API シングルトン再生
-  function play437HzChime() {
-    if (!appState.soundEnabled) return;
-    try {
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (!AudioCtx) return;
-      if (!sharedAudioCtx) {
-        sharedAudioCtx = new AudioCtx();
-      }
-      if (sharedAudioCtx.state === 'suspended') {
-        sharedAudioCtx.resume();
-      }
-
-      const now = sharedAudioCtx.currentTime;
-      const notes = [
-        { freq: 437.0, offset: 0.0, dur: 0.45 },
-        { freq: 549.49, offset: 0.18, dur: 0.5 },
-        { freq: 654.76, offset: 0.36, dur: 0.85 }
-      ];
-
-      notes.forEach(n => {
-        const osc = sharedAudioCtx.createOscillator();
-        const gain = sharedAudioCtx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(n.freq, now + n.offset);
-
-        gain.gain.setValueAtTime(0.0001, now + n.offset);
-        gain.gain.exponentialRampToValueAtTime(0.2, now + n.offset + 0.04);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + n.offset + n.dur);
-
-        osc.connect(gain);
-        gain.connect(sharedAudioCtx.destination);
-        osc.start(now + n.offset);
-        osc.stop(now + n.offset + n.dur + 0.05);
-      });
-    } catch (e) {
-      console.warn('Audio chime skipped:', e);
+      return out.sort((a, b) => a.minutes - b.minutes);
     }
   }
 
-  function toggleSound() {
-    appState.soundEnabled = !appState.soundEnabled;
-    saveState();
-    updateHeaderControls();
-    if (appState.soundEnabled) {
-      play437HzChime();
-      showToast('通知音（437Hz）をONにしました');
-    } else {
-      showToast('通知音をOFFにしました');
-    }
-  }
+  // 指定日のスロット生成
+  function getTodaySlots(d = new Date()) {
+    const key = todayStr(d);
+    const dow = d.getDay();
+    const map = new Map();
 
-  function requestNotificationPermission() {
-    if (!('Notification' in window)) {
-      showToast('このブラウザはデスクトップ通知に対応していません');
-      return;
-    }
-    Notification.requestPermission().then(perm => {
-      updateHeaderControls();
-      if (perm === 'granted') {
-        showToast('ブラウザ通知が有効になりました');
-      } else {
-        showToast('通知がブロックされています。ブラウザ設定から許可できます');
+    state.rules.forEach(rule => {
+      if (rule.periodType === 'limited') {
+        if (rule.startDate && key < rule.startDate) return;
+        if (rule.endDate && key > rule.endDate) return;
       }
-    });
-  }
+      if (Array.isArray(rule.daysOfWeek) && !rule.daysOfWeek.includes(dow)) return;
 
-  function updateHeaderControls() {
-    const soundBtn = document.getElementById('btn-sound');
-    soundBtn.textContent = appState.soundEnabled ? '🔔 音: ON (437Hz)' : '🔕 音: OFF';
-
-    const notifyBtn = document.getElementById('btn-notify');
-    if ('Notification' in window) {
-      if (Notification.permission === 'granted') {
-        notifyBtn.textContent = '✓ 通知許可済';
-      } else if (Notification.permission === 'denied') {
-        notifyBtn.textContent = '⚠ 通知ブロック中';
-      } else {
-        notifyBtn.textContent = '通知を許可';
-      }
-    }
-  }
-
-  // 指定日のタイムラインスロット計算（00:00〜23:59の時系列順）
-  function getSlotsForDate(dateObj) {
-    const dateKey = formatDateKey(dateObj);
-    const dayOfWeek = dateObj.getDay();
-    const slotMap = new Map();
-
-    appState.rules.forEach(rule => {
-      if (rule.startDate && dateKey < rule.startDate) return;
-      if (rule.endDate && dateKey > rule.endDate) return;
-      if (Array.isArray(rule.daysOfWeek) && !rule.daysOfWeek.includes(dayOfWeek)) return;
-
-      ruleTimes(rule).forEach(entry => {
-        if (!slotMap.has(entry.time)) {
-          slotMap.set(entry.time, { time: entry.time, minutes: entry.minutes, items: [] });
+      expandRuleTimes(rule).forEach(tObj => {
+        if (!map.has(tObj.time)) {
+          map.set(tObj.time, { time: tObj.time, minutes: tObj.minutes, items: [] });
         }
-        slotMap.get(entry.time).items.push({
+        map.get(tObj.time).items.push({
           ruleId: rule.id,
           name: rule.name,
-          note: rule.note,
-          type: rule.type,
-          intervalHours: rule.intervalHours || 24,
-          doseLabel: entry.doseLabel
+          dosage: rule.dosage,
+          label: tObj.label
         });
       });
     });
 
-    return Array.from(slotMap.values()).sort((a, b) => a.minutes - b.minutes);
+    return Array.from(map.values()).sort((a, b) => a.minutes - b.minutes);
   }
 
-  // 最小服用間隔の安全チェック
-  function checkIntervalSafety(slot, nowTs) {
-    const warnings = [];
-    slot.items.forEach(item => {
-      if (item.type !== 'interval') return;
-      const minSafeMs = (item.intervalHours * 0.5) * 3600 * 1000;
-      const recent = appState.historyLogs.find(log =>
-        log.medNames.includes(item.name) && (nowTs - log.takenAt) < minSafeMs
-      );
-      if (recent) {
-        const elapsedMin = Math.round((nowTs - recent.takenAt) / 60000);
-        warnings.push(`「${item.name}」は前回の服用記録から ${elapsedMin}分 しか経過していません（設定間隔: ${item.intervalHours}時間おき）。`);
-      }
-    });
-    return warnings;
-  }
+  // 描画：登録中の薬カード
+  function renderMedCards() {
+    const container = document.getElementById('med-cards-container');
+    document.getElementById('med-count').textContent = `${state.rules.length}件`;
 
-  // 服用チェックの実行（安全確認付き）
-  function toggleSlotTaken(timeStr, forceRecord = false) {
-    const now = new Date();
-    const todayKey = formatDateKey(now);
-    if (!appState.takenMap[todayKey]) appState.takenMap[todayKey] = {};
-    const day = appState.takenMap[todayKey];
-
-    const targetSlot = getSlotsForDate(now).find(s => s.time === timeStr);
-    if (!targetSlot) return;
-
-    // 全て服用済 → 取り消し
-    if (isSlotDone(targetSlot, day)) {
-      delete day[timeStr];
-      targetSlot.items.forEach(i => delete day[itemKey(timeStr, i.ruleId)]);
-      appState.historyLogs = appState.historyLogs.filter(
-        log => !(log.dateKey === todayKey && log.slotTime === timeStr)
-      );
-      saveState();
-      renderAll();
-      showToast(`${timeStr} の服用記録を取り消しました`);
-      return;
-    }
-
-    const pending = pendingItems(targetSlot, day);
-    const nowTs = Date.now();
-    if (!forceRecord) {
-      const safetyWarnings = checkIntervalSafety({ ...targetSlot, items: pending }, nowTs);
-      if (safetyWarnings.length > 0) {
-        openConfirmModal(
-          '⚠️ 服用間隔の安全確認',
-          `${safetyWarnings.map(escapeHtml).join('<br>')}<br><br>過剰服用を防ぐためご確認ください。本当に記録しますか？`,
-          () => toggleSlotTaken(timeStr, true),
-          '記録する'
-        );
-        return;
-      }
-    }
-
-    const medNames = pending.map(i => i.name).join(' / ');
-    pending.forEach(i => {
-      day[itemKey(timeStr, i.ruleId)] = { takenAt: nowTs, label: i.name };
-    });
-
-    appState.historyLogs.unshift({
-      id: 'log_' + nowTs,
-      dateKey: todayKey,
-      slotTime: timeStr,
-      medNames,
-      takenAt: nowTs
-    });
-    if (appState.historyLogs.length > 100) {
-      appState.historyLogs.length = 100;
-    }
-
-    saveState();
-    renderAll();
-    showToast(`✓ ${timeStr}（${medNames}）を服用済にしました`);
-  }
-
-  // パラセタモール基準時刻のワンタップ調整（「今飲んだ時刻から6h毎に設定」）
-  function shiftParacetamolToNow() {
-    const targetRule = appState.rules.find(r =>
-      r.name.toLowerCase().includes('paracetamol') || r.name.includes('パラセタモール')
-    );
-    if (!targetRule) {
-      showToast('Paracetamolのルールが見つかりません');
-      return;
-    }
-
-    const now = new Date();
-    const hh = String(now.getHours()).padStart(2, '0');
-    const mm = String(now.getMinutes()).padStart(2, '0');
-    const nowTimeStr = `${hh}:${mm}`;
-    const todayKey = formatDateKey(now);
-    const nowTs = Date.now();
-
-    const doShiftAndRecord = () => {
-      targetRule.type = 'interval';
-      targetRule.intervalHours = 6;
-      targetRule.baseTime = nowTimeStr;
-
-      if (!appState.takenMap[todayKey]) appState.takenMap[todayKey] = {};
-      appState.takenMap[todayKey][itemKey(nowTimeStr, targetRule.id)] = {
-        takenAt: nowTs,
-        label: targetRule.name
-      };
-
-      appState.historyLogs.unshift({
-        id: 'log_' + nowTs,
-        dateKey: todayKey,
-        slotTime: nowTimeStr,
-        medNames: `${targetRule.name}（基準時刻スライド）`,
-        takenAt: nowTs
-      });
-
-      lastNotifiedKey = `${todayKey}_${nowTimeStr}`;
-
-      saveState();
-      renderAll();
-      showToast(`${nowTimeStr} を服用済にし、6時間おきの予定へ自動スライドしました`);
-    };
-
-    const recent = appState.historyLogs.find(log =>
-      log.medNames.includes(targetRule.name) && (nowTs - log.takenAt) < 3 * 3600 * 1000
-    );
-    if (recent) {
-      const elapsedMin = Math.round((nowTs - recent.takenAt) / 60000);
-      openConfirmModal(
-        '⚠️ 短時間での連続服用確認',
-        `前回の Paracetamol 記録から ${elapsedMin}分 しか経過していません。<br>基準時刻を ${nowTimeStr} にスライドして服用記録を付けますか？`,
-        doShiftAndRecord,
-        'スライドして記録'
-      );
-    } else {
-      doShiftAndRecord();
-    }
-  }
-
-  // 次の予定判定（当日完了後は翌日の初回スロットを表示）
-  function findUpcomingDose() {
-    const now = new Date();
-    const todayKey = formatDateKey(now);
-    const nowMin = now.getHours() * 60 + now.getMinutes();
-    const todaySlots = getSlotsForDate(now);
-    const todayTaken = appState.takenMap[todayKey] || {};
-
-    const nextToday = todaySlots.find(s => !isSlotDone(s, todayTaken) && s.minutes >= nowMin);
-    if (nextToday) {
-      return { isTomorrow: false, slot: nextToday };
-    }
-
-    const missedToday = todaySlots.find(s => !isSlotDone(s, todayTaken));
-    if (missedToday) {
-      return { isTomorrow: false, isOverdue: true, slot: missedToday };
-    }
-
-    const tomorrow = new Date(now);
-    tomorrow.setDate(tomorrow.getDate() + 1);
-    const tomorrowSlots = getSlotsForDate(tomorrow);
-    if (tomorrowSlots.length > 0) {
-      return { isTomorrow: true, slot: tomorrowSlots[0] };
-    }
-
-    return null;
-  }
-
-  function markNextDoseTaken() {
-    const upcoming = findUpcomingDose();
-    if (!upcoming || upcoming.isTomorrow) {
-      showToast('本日の服薬予定はすべて完了しています');
-      return;
-    }
-    toggleSlotTaken(upcoming.slot.time);
-  }
-
-  // UI描画群
-  function renderTimeline() {
-    const container = document.getElementById('timeline-container');
-    const now = new Date();
-    const todayKey = formatDateKey(now);
-    const todaySlots = getSlotsForDate(now);
-    const todayTaken = appState.takenMap[todayKey] || {};
-    const upcoming = findUpcomingDose();
-    const nextTodayTime = (upcoming && !upcoming.isTomorrow) ? upcoming.slot.time : null;
-
-    if (todaySlots.length === 0) {
-      container.innerHTML = `<div class="panel-card"><p>本日の服薬スケジュールはありません。「薬の追加・設定」から登録できます。</p></div>`;
-      return;
-    }
-
-    container.innerHTML = todaySlots.map(slot => {
-      const isTaken = isSlotDone(slot, todayTaken);
-      const isPartial = !isTaken && pendingItems(slot, todayTaken).length < slot.items.length;
-      const isNext = !isTaken && slot.time === nextTodayTime;
-      const medsHtml = slot.items.map(item => `
-        <div class="med-chip">
-          <span class="med-chip-name">${(!isTaken && isItemTaken(todayTaken, slot.time, item.ruleId)) ? '✓ ' : ''}${escapeHtml(item.name)}</span>
-          <span class="med-chip-meta">${escapeHtml(item.doseLabel)}${item.note ? ' ・ ' + escapeHtml(item.note) : ''}</span>
+    if (state.rules.length === 0) {
+      container.innerHTML = `
+        <div class="empty-state">
+          <h2>まだ薬が登録されていません</h2>
+          <p>ご自身の処方薬・市販薬を1つずつ登録すると、<br>今日の服薬時間割が自動で作成されます。</p>
+          <button type="button" class="btn-primary" onclick="openMedModal()">＋ 最初の薬を登録する</button>
         </div>
-      `).join('');
+      `;
+      return;
+    }
+
+    const today = todayStr();
+    const dayNames = ['日', '月', '火', '水', '木', '金', '土'];
+
+    container.innerHTML = `<div class="med-cards-grid">` + state.rules.map(rule => {
+      const ruleText = rule.scheduleType === 'fixed'
+        ? `毎日 ${(rule.times || []).join(' / ')}`
+        : `${rule.baseTime}から ${rule.intervalHours}時間おき`;
+
+      let periodText = '継続服用（期間指定なし）';
+      let isEnded = false;
+      if (rule.periodType === 'limited') {
+        periodText = `期間: ${rule.startDate || '本日から'} 〜 ${rule.endDate || '未定'}`;
+        if (rule.endDate && today > rule.endDate) {
+          periodText += '（期間終了）';
+          isEnded = true;
+        }
+      }
+
+      const dowText = (rule.daysOfWeek && rule.daysOfWeek.length < 7)
+        ? `曜日: ${rule.daysOfWeek.map(d => dayNames[d]).join('・')}`
+        : '毎日';
 
       return `
-        <div class="slot-card ${isTaken ? 'is-taken' : ''} ${isNext ? 'is-next' : ''}">
+        <div class="med-card ${isEnded ? 'ended' : ''}">
+          <div>
+            <div class="med-card-name">${escapeHtml(rule.name)}</div>
+            <span class="med-rule-tag">${escapeHtml(ruleText)}</span>
+            <div class="med-card-detail">
+              ${rule.dosage ? `飲み方: <strong>${escapeHtml(rule.dosage)}</strong><br>` : ''}
+              ${escapeHtml(periodText)}（${escapeHtml(dowText)}）
+            </div>
+          </div>
+          <div class="med-card-actions">
+            <button type="button" class="btn-outline" style="padding:5px 10px; font-size:0.8rem;" onclick="openMedModal('${rule.id}')">編集</button>
+            <button type="button" class="btn-danger" onclick="deleteRule('${rule.id}')">削除</button>
+          </div>
+        </div>
+      `;
+    }).join('') + `</div>`;
+  }
+
+  // 描画：今日の時間割
+  function renderTimeline() {
+    const todaySection = document.getElementById('today-section');
+    const container = document.getElementById('timeline-container');
+    const now = new Date();
+    const key = todayStr(now);
+    document.getElementById('today-date-label').textContent = `${now.getMonth() + 1}/${now.getDate()}`;
+
+    if (state.rules.length === 0) {
+      todaySection.style.display = 'none';
+      return;
+    }
+    todaySection.style.display = 'block';
+
+    const slots = getTodaySlots(now);
+    if (slots.length === 0) {
+      container.innerHTML = `<div class="utility-box" style="text-align:center; color:var(--sumi-sub);">本日飲む予定の薬はありません。</div>`;
+      return;
+    }
+
+    const dayTaken = state.takenMap[key] || {};
+    const nowMin = now.getHours() * 60 + now.getMinutes();
+
+    // 次に飲む未完了スロットを探す
+    let nextSlotTime = null;
+    const upcoming = slots.find(s => s.items.some(it => !dayTaken[`${s.time}|${it.ruleId}`]) && s.minutes >= nowMin)
+      || slots.find(s => s.items.some(it => !dayTaken[`${s.time}|${it.ruleId}`]));
+    if (upcoming) nextSlotTime = upcoming.time;
+
+    container.innerHTML = slots.map(slot => {
+      const allTaken = slot.items.every(it => !!dayTaken[`${slot.time}|${it.ruleId}`]);
+      const isNext = !allTaken && slot.time === nextSlotTime;
+
+      const itemsHtml = slot.items.map(it => {
+        const done = !!dayTaken[`${slot.time}|${it.ruleId}`];
+        return `
+          <div class="slot-med-row">
+            <span class="slot-med-name">${done ? '✓ ' : ''}${escapeHtml(it.name)}</span>
+            <span class="slot-med-note">${escapeHtml(it.label)}${it.dosage ? ' ・ ' + escapeHtml(it.dosage) : ''}</span>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="slot-card ${allTaken ? 'is-taken' : ''} ${isNext ? 'is-next' : ''}">
           <div class="slot-time-box">
             <div class="slot-time">${slot.time}</div>
-            ${isNext ? `<span class="badge-next">${upcoming.isOverdue ? '未服用' : '次の予定'}</span>` : ''}
+            ${isNext ? `<span class="badge-next">次の予定</span>` : ''}
           </div>
-          <div class="slot-meds">${medsHtml}</div>
+          <div class="slot-meds">${itemsHtml}</div>
           <div>
-            <button type="button" class="btn-take ${isTaken ? 'taken' : ''}" onclick="toggleSlotTaken('${slot.time}')">
-              ${isTaken ? '✓ 服用済' : (isPartial ? '残りを服用する' : '服用する')}
+            <button type="button" class="btn-take ${allTaken ? 'taken' : ''}" onclick="toggleSlot('${slot.time}')">
+              ${allTaken ? '✓ 服用済' : '飲んだ'}
             </button>
           </div>
         </div>
@@ -1254,421 +1063,356 @@
     }).join('');
   }
 
-  function updateNextBanner() {
-    const summaryEl = document.getElementById('next-dose-summary');
-    const btnEl = document.getElementById('btn-mark-next');
-    const upcoming = findUpcomingDose();
+  window.toggleSlot = function(timeStr) {
+    const now = new Date();
+    const key = todayStr(now);
+    if (!state.takenMap[key]) state.takenMap[key] = {};
+    const dayTaken = state.takenMap[key];
 
-    if (!upcoming) {
-      summaryEl.textContent = '登録されている予定がありません';
-      btnEl.disabled = true;
-      btnEl.style.opacity = '0.5';
-      return;
-    }
+    const slot = getTodaySlots(now).find(s => s.time === timeStr);
+    if (!slot) return;
 
-    const names = upcoming.slot.items.map(i => i.name).join('、');
-    if (upcoming.isTomorrow) {
-      summaryEl.innerHTML = `本日は完了済 ／ 明日 <strong>${upcoming.slot.time}</strong>（${escapeHtml(names)}）`;
-      btnEl.disabled = true;
-      btnEl.style.opacity = '0.5';
+    const allTaken = slot.items.every(it => !!dayTaken[`${timeStr}|${it.ruleId}`]);
+    if (allTaken) {
+      slot.items.forEach(it => delete dayTaken[`${timeStr}|${it.ruleId}`]);
+      state.logs = state.logs.filter(l => !(l.date === key && l.time === timeStr));
+      saveState();
+      renderAll();
+      showToast(`${timeStr} の記録を取り消しました`);
     } else {
-      const prefix = upcoming.isOverdue ? '【未服用】' : '';
-      summaryEl.innerHTML = `${prefix}<strong>${upcoming.slot.time}</strong>（${escapeHtml(names)}）`;
-      btnEl.disabled = false;
-      btnEl.style.opacity = '1';
+      const ts = Date.now();
+      const names = [];
+      slot.items.forEach(it => {
+        if (!dayTaken[`${timeStr}|${it.ruleId}`]) {
+          dayTaken[`${timeStr}|${it.ruleId}`] = ts;
+          names.push(it.name);
+        }
+      });
+      state.logs.unshift({ date: key, time: timeStr, names: names.join(' / '), ts });
+      if (state.logs.length > 120) state.logs.length = 120;
+      play437Hz();
+      saveState();
+      renderAll();
+      showToast(`✓ ${timeStr}（${names.join('・')}）を記録しました`);
     }
-  }
+  };
 
-  function renderRulesList() {
-    const container = document.getElementById('rules-list-container');
-    if (appState.rules.length === 0) {
-      container.innerHTML = `<p style="color:var(--sumi-sub);">登録されているルールはありません。</p>`;
-      return;
+  // モーダル操作（登録・編集）
+  window.openMedModal = function(ruleId = '') {
+    const modal = document.getElementById('med-modal');
+    const form = document.getElementById('med-form');
+    form.reset();
+    document.getElementById('edit-rule-id').value = ruleId || '';
+
+    if (ruleId) {
+      const rule = state.rules.find(r => r.id === ruleId);
+      if (!rule) return;
+      document.getElementById('med-modal-title').textContent = '薬のスケジュールを編集';
+      document.getElementById('med-name').value = rule.name;
+      document.getElementById('med-dosage').value = rule.dosage || '';
+      document.getElementById('med-schedule-type').value = rule.scheduleType;
+      formTimes = rule.scheduleType === 'fixed' ? [...(rule.times || [])] : ['08:00'];
+      document.getElementById('interval-base-time').value = rule.baseTime || '06:00';
+      document.getElementById('interval-hours').value = String(rule.intervalHours || 6);
+      document.getElementById('med-period-type').value = rule.periodType || 'ongoing';
+      document.getElementById('med-start-date').value = rule.startDate || '';
+      document.getElementById('med-end-date').value = rule.endDate || '';
+
+      const dows = rule.daysOfWeek || [0,1,2,3,4,5,6];
+      document.querySelectorAll('#weekday-checks input').forEach(cb => {
+        cb.checked = dows.includes(Number(cb.value));
+      });
+    } else {
+      document.getElementById('med-modal-title').textContent = '新しい薬を登録する';
+      formTimes = ['08:00'];
+      document.getElementById('med-start-date').value = todayStr();
+      document.querySelectorAll('#weekday-checks input').forEach(cb => cb.checked = true);
     }
 
-    const dayNames = ['日', '月', '火', '水', '木', '金', '土'];
-    container.innerHTML = appState.rules.map(rule => {
-      const schedDesc = rule.type === 'fixed'
-        ? `固定時刻: ${(rule.times || []).join(', ')}`
-        : `${rule.baseTime} 開始 / ${rule.intervalHours}時間おき`;
-      const daysDesc = (rule.daysOfWeek && rule.daysOfWeek.length < 7)
-        ? ` ・ 曜日: ${rule.daysOfWeek.map(d => dayNames[d]).join('')}`
-        : '';
-      const periodDesc = (rule.startDate || rule.endDate)
-        ? ` ・ 期間: ${rule.startDate || '指定なし'}〜${rule.endDate || '指定なし'}`
-        : '';
+    updateScheduleTypeUI();
+    updatePeriodTypeUI();
+    renderFormTimeTags();
+    modal.classList.add('open');
+  };
 
-      return `
-        <div class="rule-item">
-          <div>
-            <strong>${escapeHtml(rule.name)}</strong>
-            <div class="rule-meta">${escapeHtml(schedDesc)}${escapeHtml(daysDesc)}${escapeHtml(periodDesc)}</div>
-            ${rule.note ? `<div class="rule-meta">${escapeHtml(rule.note)}</div>` : ''}
-          </div>
-          <button type="button" class="btn-danger" onclick="deleteRule('${rule.id}')">削除</button>
-        </div>
-      `;
-    }).join('');
-  }
+  window.closeMedModal = function() {
+    document.getElementById('med-modal').classList.remove('open');
+  };
 
-  function renderHistory() {
-    const container = document.getElementById('history-container');
-    if (appState.historyLogs.length === 0) {
-      container.innerHTML = `<p style="color:var(--sumi-sub);">まだ服用履歴がありません。</p>`;
-      return;
+  window.updateScheduleTypeUI = function() {
+    const t = document.getElementById('med-schedule-type').value;
+    document.getElementById('fixed-times-box').style.display = t === 'fixed' ? 'flex' : 'none';
+    document.getElementById('interval-box').style.display = t === 'interval' ? 'flex' : 'none';
+  };
+
+  window.updatePeriodTypeUI = function() {
+    const p = document.getElementById('med-period-type').value;
+    document.getElementById('period-dates-box').style.display = p === 'limited' ? 'flex' : 'none';
+  };
+
+  window.appendDosage = function(text) {
+    const input = document.getElementById('med-dosage');
+    const cur = input.value.trim();
+    if (!cur) {
+      input.value = text;
+    } else if (!cur.includes(text)) {
+      input.value = cur + ' / ' + text;
     }
+  };
 
-    container.innerHTML = appState.historyLogs.map(log => {
-      const dt = new Date(log.takenAt);
-      const actualTime = `${String(dt.getHours()).padStart(2, '0')}:${String(dt.getMinutes()).padStart(2, '0')}`;
-      return `
-        <div class="history-item">
-          <div>
-            <strong>${escapeHtml(log.medNames)}</strong>
-            <div style="font-size:0.8rem; color:var(--sumi-sub);">${log.dateKey} 予定 ${log.slotTime}</div>
-          </div>
-          <div style="font-size:0.85rem; color:var(--accent-matcha); font-weight:700;">
-            ✓ ${actualTime} 記録
-          </div>
-        </div>
-      `;
-    }).join('');
-  }
-
-  function renderAll() {
-    renderTimeline();
-    updateNextBanner();
-    renderRulesList();
-    renderHistory();
-    updateHeaderControls();
-  }
-
-  function toggleRuleTypeInputs() {
-    const type = document.getElementById('med-type').value;
-    document.getElementById('fixed-input-group').style.display = type === 'fixed' ? 'flex' : 'none';
-    document.getElementById('interval-input-group').style.display = type === 'interval' ? 'flex' : 'none';
-  }
-
-  function renderPendingFixedTags() {
-    const container = document.getElementById('fixed-times-tags');
-    container.innerHTML = pendingFixedTimes.sort().map(t => `
-      <span class="time-tag">
-        ${t}
-        <button type="button" onclick="removeFixedTimeTag('${t}')" aria-label="削除">×</button>
-      </span>
+  function renderFormTimeTags() {
+    const box = document.getElementById('selected-time-tags');
+    formTimes.sort();
+    box.innerHTML = formTimes.map(t => `
+      <span class="time-tag">${t} <button type="button" onclick="removeTimeTag('${t}')">×</button></span>
     `).join('');
   }
 
-  function addFixedTimeTag() {
-    const val = document.getElementById('fixed-time-picker').value;
-    if (!val) return;
-    if (!pendingFixedTimes.includes(val)) {
-      pendingFixedTimes.push(val);
-      renderPendingFixedTags();
+  window.addTimeTag = function(t) {
+    if (t && !formTimes.includes(t)) {
+      formTimes.push(t);
+      renderFormTimeTags();
     }
-  }
+  };
 
-  function removeFixedTimeTag(t) {
-    pendingFixedTimes = pendingFixedTimes.filter(item => item !== t);
-    renderPendingFixedTags();
-  }
+  window.addCustomTimeTag = function() {
+    addTimeTag(document.getElementById('custom-time-input').value);
+  };
 
-  function handleAddRule(e) {
+  window.removeTimeTag = function(t) {
+    formTimes = formTimes.filter(x => x !== t);
+    renderFormTimeTags();
+  };
+
+  window.saveMedRule = function(e) {
     e.preventDefault();
+    const editId = document.getElementById('edit-rule-id').value;
     const name = document.getElementById('med-name').value.trim();
-    const note = document.getElementById('med-note').value.trim();
-    const type = document.getElementById('med-type').value;
-    const maxDailyVal = document.getElementById('med-max-daily').value;
+    const dosage = document.getElementById('med-dosage').value.trim();
+    const scheduleType = document.getElementById('med-schedule-type').value;
+    const baseTime = document.getElementById('interval-base-time').value || '06:00';
+    const intervalHours = Number(document.getElementById('interval-hours').value) || 6;
+    const periodType = document.getElementById('med-period-type').value;
     const startDate = document.getElementById('med-start-date').value;
     const endDate = document.getElementById('med-end-date').value;
-
-    const checkedDays = Array.from(document.querySelectorAll('#weekday-selector input:checked'))
-      .map(cb => Number(cb.value));
+    const daysOfWeek = Array.from(document.querySelectorAll('#weekday-checks input:checked')).map(c => Number(c.value));
 
     if (!name) return;
-    if (type === 'fixed' && pendingFixedTimes.length === 0) {
-      showToast('固定時刻を1つ以上追加してください');
+    if (scheduleType === 'fixed' && formTimes.length === 0) {
+      showToast('飲む時刻を1つ以上追加してください');
       return;
     }
-    if (checkedDays.length === 0) {
-      showToast('対象曜日を1つ以上選択してください');
-      return;
-    }
-
-    const intervalHours = Number(document.getElementById('med-interval-hours').value) || 6;
-    const baseTime = document.getElementById('med-base-time').value || '06:00';
-
-    if (startDate && endDate && endDate < startDate) {
+    if (periodType === 'limited' && startDate && endDate && endDate < startDate) {
       showToast('終了日は開始日以降にしてください');
       return;
     }
-    const maxDailyNum = maxDailyVal ? Number(maxDailyVal) : 0;
-    if (maxDailyNum) {
-      if (type === 'fixed' && maxDailyNum < pendingFixedTimes.length) {
-        showToast(`時刻が${pendingFixedTimes.length}つ登録されています。上限回数を増やすか空欄にしてください`);
-        return;
-      }
-      const naturalMax = Math.floor(24 / intervalHours);
-      if (type === 'interval' && maxDailyNum > naturalMax) {
-        showToast(`${intervalHours}時間おきの場合、1日の最大は${naturalMax}回です`);
-        return;
-      }
-    }
-
-    appState.rules.push({
-      id: 'rule_' + Date.now(),
-      name,
-      note,
-      type,
-      times: type === 'fixed' ? [...pendingFixedTimes].sort() : [],
-      intervalHours,
-      baseTime,
-      maxDaily: maxDailyVal ? Number(maxDailyVal) : (type === 'interval' ? Math.floor(24 / intervalHours) : pendingFixedTimes.length),
-      daysOfWeek: checkedDays,
-      startDate,
-      endDate
-    });
-
-    saveState();
-    renderAll();
-    e.target.reset();
-    pendingFixedTimes = ['08:00'];
-    renderPendingFixedTags();
-    toggleRuleTypeInputs();
-    switchTab('today');
-    showToast(`「${name}」をスケジュールに追加しました`);
-  }
-
-  function deleteRule(id) {
-    appState.rules = appState.rules.filter(r => r.id !== id);
-    saveState();
-    renderAll();
-    showToast('ルールを削除しました');
-  }
-
-  function clearHistoryLogs() {
-    openConfirmModal(
-      '履歴の削除確認',
-      'これまでの服用履歴ログをすべて削除しますか？（本日のチェック状態は維持されます）',
-      () => {
-        appState.historyLogs = [];
-        saveState();
-        renderHistory();
-        showToast('服用履歴をクリアしました');
-      },
-      '削除する'
-    );
-  }
-
-  function openResetConfirmModal() {
-    openConfirmModal(
-      '初期処方へのリセット',
-      '現在の薬リストを初期スケジュール（06:00 Omeprazole/Telmisartan/Cetirizine + Paracetamol、6h毎 Paracetamol、13:00開始8h毎 Butamirate citrate）に戻しますか？',
-      () => {
-        appState.rules = cloneDefaultRules();
-        saveState();
-        renderAll();
-        showToast('初期スケジュールに戻しました');
-      },
-      'リセットする'
-    );
-  }
-
-  function switchTab(tabName) {
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-      btn.classList.toggle('active', btn.dataset.tab === tabName);
-    });
-    document.querySelectorAll('.tab-panel').forEach(panel => {
-      panel.classList.toggle('active', panel.id === 'tab-' + tabName);
-    });
-  }
-
-  function openAlarmModal(slot) {
-    activeAlarmSlot = slot;
-    const names = slot.items.map(i => i.name).join('、');
-    document.getElementById('alarm-modal-title').textContent = `⏰ ${slot.time} のお薬です`;
-    document.getElementById('alarm-modal-body').innerHTML = `
-      以下の薬を服用する時間になりました。<br><br>
-      <strong>${escapeHtml(names)}</strong>
-    `;
-    document.getElementById('alarm-modal').classList.add('open');
-  }
-
-  function closeAlarmModal() {
-    document.getElementById('alarm-modal').classList.remove('open');
-    activeAlarmSlot = null;
-  }
-
-  function confirmModalDose() {
-    if (activeAlarmSlot) {
-      const timeToMark = activeAlarmSlot.time;
-      closeAlarmModal();
-      toggleSlotTaken(timeToMark);
-    }
-  }
-
-  function openConfirmModal(title, htmlBody, onOk, okLabel = '実行する') {
-    document.getElementById('confirm-modal-title').textContent = title;
-    document.getElementById('confirm-modal-body').innerHTML = htmlBody;
-    const okBtn = document.getElementById('confirm-ok-btn');
-    okBtn.textContent = okLabel;
-    confirmCallback = onOk;
-    okBtn.onclick = () => {
-      const cb = confirmCallback;
-      closeConfirmModal();
-      if (cb) cb();
-    };
-    document.getElementById('confirm-modal').classList.add('open');
-  }
-
-  function closeConfirmModal() {
-    document.getElementById('confirm-modal').classList.remove('open');
-    confirmCallback = null;
-  }
-
-  // Googleカレンダー一括登録（.ics出力）RFC5545準拠
-  function escapeICS(text) {
-    return String(text || '')
-      .replace(/\\/g, '\\\\')
-      .replace(/;/g, '\\;')
-      .replace(/,/g, '\\,')
-      .replace(/\r?\n/g, '\\n');
-  }
-
-  function exportToICS() {
-    const now = new Date();
-    const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    const pad = n => String(n).padStart(2, '0');
-    const ymd = d => `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}`;
-    const stamp = d => `${ymd(d)}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
-    const parseKey = k => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d); };
-    const DAY_CODES = ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA'];
-    const groups = new Map();
-
-    // ルールごとに「対象曜日・期間」を保ったまま、同条件・同時刻の薬を1イベントにまとめる
-    appState.rules.forEach(rule => {
-      const days = (Array.isArray(rule.daysOfWeek) && rule.daysOfWeek.length ? rule.daysOfWeek : [0, 1, 2, 3, 4, 5, 6]).slice().sort();
-      if (rule.endDate && parseKey(rule.endDate) < todayStart) return;
-      const first = (rule.startDate && parseKey(rule.startDate) > todayStart) ? parseKey(rule.startDate) : new Date(todayStart);
-      for (let i = 0; i < 7 && !days.includes(first.getDay()); i++) first.setDate(first.getDate() + 1);
-      if (rule.endDate && first > parseKey(rule.endDate)) return;
-
-      ruleTimes(rule).forEach(entry => {
-        const key = [entry.time, days.join(''), rule.startDate || '', rule.endDate || ''].join('|');
-        if (!groups.has(key)) {
-          groups.set(key, { time: entry.time, days, first, startDate: rule.startDate || '', endDate: rule.endDate || '', items: [] });
-        }
-        groups.get(key).items.push({ name: rule.name, note: rule.note, doseLabel: entry.doseLabel });
-      });
-    });
-
-    if (groups.size === 0) {
-      showToast('出力するスケジュールがありません');
+    if (daysOfWeek.length === 0) {
+      showToast('曜日を1つ以上選んでください');
       return;
     }
 
-    const dtstamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
-    const lines = [
-      'BEGIN:VCALENDAR',
-      'VERSION:2.0',
-      'PRODID:-//Yoshida EdTech Works//Medication Schedule v4//JP',
-      'CALSCALE:GREGORIAN',
-      'METHOD:PUBLISH'
-    ];
+    const ruleObj = {
+      id: editId || 'med_' + Date.now(),
+      name,
+      dosage,
+      scheduleType,
+      times: scheduleType === 'fixed' ? [...formTimes].sort() : [],
+      baseTime,
+      intervalHours,
+      periodType,
+      startDate: periodType === 'limited' ? startDate : '',
+      endDate: periodType === 'limited' ? endDate : '',
+      daysOfWeek
+    };
 
-    Array.from(groups.values())
-      .sort((a, b) => a.time.localeCompare(b.time))
-      .forEach(g => {
-        const [h, m] = g.time.split(':').map(Number);
-        const start = new Date(g.first.getFullYear(), g.first.getMonth(), g.first.getDate(), h, m, 0);
-        const end = new Date(start.getTime() + 15 * 60 * 1000);
-        let rrule = g.days.length === 7 ? 'FREQ=DAILY' : 'FREQ=WEEKLY;BYDAY=' + g.days.map(d => DAY_CODES[d]).join(',');
-        if (g.endDate) rrule += `;UNTIL=${g.endDate.replace(/-/g, '')}T235959`;
+    if (editId) {
+      const idx = state.rules.findIndex(r => r.id === editId);
+      if (idx >= 0) state.rules[idx] = ruleObj;
+    } else {
+      state.rules.push(ruleObj);
+    }
 
-        const uid = `med-${pad(h)}${pad(m)}-${g.days.join('')}-${(g.startDate || 'x').replace(/-/g, '')}-${(g.endDate || 'x').replace(/-/g, '')}@yoshida-edtech.local`;
-        const summary = escapeICS('【服薬】' + g.items.map(i => i.name).join(' / '));
-        const desc = escapeICS(g.items.map(i => `・${i.name}（${i.doseLabel}${i.note ? '：' + i.note : ''}）`).join('\n'));
+    saveState();
+    closeMedModal();
+    renderAll();
+    play437Hz();
+    showToast(editId ? `「${name}」を更新しました` : `「${name}」を登録しました`);
+  };
 
-        lines.push(
-          'BEGIN:VEVENT',
-          `UID:${uid}`,
-          `DTSTAMP:${dtstamp}`,
-          `DTSTART:${stamp(start)}`,
-          `DTEND:${stamp(end)}`,
-          `RRULE:${rrule}`,
-          `SUMMARY:${summary}`,
-          `DESCRIPTION:${desc}`,
-          'BEGIN:VALARM',
-          'TRIGGER:-PT0M',
-          'ACTION:DISPLAY',
-          `DESCRIPTION:${summary}`,
-          'END:VALARM',
-          'END:VEVENT'
-        );
-      });
+  window.deleteRule = function(id) {
+    const target = state.rules.find(r => r.id === id);
+    if (!target) return;
+    if (!confirm(`「${target.name}」を削除しますか？`)) return;
+    state.rules = state.rules.filter(r => r.id !== id);
+    saveState();
+    renderAll();
+    showToast('削除しました');
+  };
 
+  // 履歴・バックアップ・ICS出力
+  window.toggleHistoryView = function() {
+    const panel = document.getElementById('history-panel');
+    const isHidden = panel.style.display === 'none';
+    panel.style.display = isHidden ? 'block' : 'none';
+    if (isHidden) renderHistory();
+  };
+
+  function renderHistory() {
+    const panel = document.getElementById('history-panel');
+    if (state.logs.length === 0) {
+      panel.innerHTML = `<p style="font-size:0.85rem; color:var(--sumi-sub);">まだ服用記録はありません。</p>`;
+      return;
+    }
+    panel.innerHTML = state.logs.map(l => {
+      const dt = new Date(l.ts);
+      const tStr = `${String(dt.getHours()).padStart(2,'0')}:${String(dt.getMinutes()).padStart(2,'0')}`;
+      return `
+        <div class="history-row">
+          <span><strong>${escapeHtml(l.names)}</strong>（${l.date} ${l.time}予定）</span>
+          <span style="color:var(--accent-calamansi); font-weight:700;">✓ ${tStr}</span>
+        </div>
+      `;
+    }).join('');
+  }
+
+  window.exportBackupJSON = function() {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `kusuri-backup-${todayStr()}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast('バックアップファイルを保存しました');
+  };
+
+  window.importBackupJSON = function(e) {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const data = JSON.parse(reader.result);
+        if (!Array.isArray(data.rules)) throw new Error('invalid');
+        state.rules = data.rules;
+        state.takenMap = data.takenMap || {};
+        state.logs = Array.isArray(data.logs) ? data.logs : [];
+        saveState();
+        renderAll();
+        showToast('バックアップから復元しました');
+      } catch (err) {
+        showToast('ファイルの形式が正しくありません');
+      }
+    };
+    reader.readAsText(file);
+    e.target.value = '';
+  };
+
+  window.clearAllData = function() {
+    if (!confirm('登録した薬と服用履歴をすべて消去して、最初のまっさらな状態に戻しますか？')) return;
+    state = { rules: [], takenMap: {}, logs: [], sound: state.sound };
+    saveState();
+    renderAll();
+    showToast('全データを消去しました');
+  };
+
+  window.exportToICS = function() {
+    const slots = getTodaySlots(new Date());
+    if (slots.length === 0) {
+      showToast('出力するスケジュールがありません');
+      return;
+    }
+    const now = new Date();
+    const pad = n => String(n).padStart(2, '0');
+    const ymd = `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}`;
+    const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Yoshida EdTech Works//Kusuri Timeline//JP'];
+
+    slots.forEach(s => {
+      const [h, m] = s.time.split(':').map(Number);
+      const summary = '【服薬】' + s.items.map(i => i.name).join(' / ');
+      lines.push(
+        'BEGIN:VEVENT',
+        `UID:kusuri-${ymd}-${pad(h)}${pad(m)}@local`,
+        `DTSTAMP:${ymd}T000000Z`,
+        `DTSTART:${ymd}T${pad(h)}${pad(m)}00`,
+        `DTEND:${ymd}T${pad(h)}${pad(Math.min(59, m + 15))}00`,
+        'RRULE:FREQ=DAILY',
+        `SUMMARY:${summary}`,
+        'END:VEVENT'
+      );
+    });
     lines.push('END:VCALENDAR');
 
     const blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'medication_schedule.ics';
-    document.body.appendChild(a);
+    a.download = 'kusuri_schedule.ics';
     a.click();
-    document.body.removeChild(a);
     URL.revokeObjectURL(url);
-    showToast('Googleカレンダー用ファイル（medication_schedule.ics）を出力しました');
-  }
+    showToast('Googleカレンダー用(.ics)を出力しました');
+  };
 
-  // 毎秒クロック＆毎分アラーム監視
-  function tickClockAndAlarms() {
+  window.closeAlarmModal = function() {
+    document.getElementById('alarm-modal').classList.remove('open');
+    activeAlarmTime = null;
+  };
+
+  window.confirmAlarmTaken = function() {
+    if (activeAlarmTime) {
+      const t = activeAlarmTime;
+      closeAlarmModal();
+      toggleSlot(t);
+    }
+  };
+
+  function tick() {
     const now = new Date();
     const hh = String(now.getHours()).padStart(2, '0');
     const mm = String(now.getMinutes()).padStart(2, '0');
     const ss = String(now.getSeconds()).padStart(2, '0');
-    document.getElementById('live-clock').textContent = `現在時刻: ${hh}:${mm}:${ss}`;
+    document.getElementById('live-clock').textContent = `${hh}:${mm}:${ss}`;
 
-    const currentTimeStr = `${hh}:${mm}`;
-    const todayKey = formatDateKey(now);
-    const alarmKey = `${todayKey}_${currentTimeStr}`;
-
-    // 分が変わるたびに画面を更新（日付またぎ・「次の予定」表示の更新）
-    if (lastRenderKey !== alarmKey) {
-      lastRenderKey = alarmKey;
+    const curTime = `${hh}:${mm}`;
+    const key = `${todayStr(now)}_${curTime}`;
+    if (lastMinuteKey !== key) {
+      lastMinuteKey = key;
       renderTimeline();
-      updateNextBanner();
     }
 
-    if (lastNotifiedKey !== alarmKey) {
-      const slots = getSlotsForDate(now);
-      const matched = slots.find(s => s.time === currentTimeStr);
-      const todayTaken = appState.takenMap[todayKey] || {};
-
-      if (matched && !isSlotDone(matched, todayTaken)) {
-        lastNotifiedKey = alarmKey;
-        play437HzChime();
-        const pendingSlot = { ...matched, items: pendingItems(matched, todayTaken) };
-        openAlarmModal(pendingSlot);
+    if (lastNotifiedKey !== key) {
+      const slot = getTodaySlots(now).find(s => s.time === curTime);
+      const dayTaken = state.takenMap[todayStr(now)] || {};
+      if (slot && slot.items.some(it => !dayTaken[`${curTime}|${it.ruleId}`])) {
+        lastNotifiedKey = key;
+        activeAlarmTime = curTime;
+        play437Hz();
+        const names = slot.items.map(i => i.name).join('・');
+        document.getElementById('alarm-title').textContent = `⏰ ${curTime} のお薬です`;
+        document.getElementById('alarm-body').innerHTML = `<strong>${escapeHtml(names)}</strong> を服用する時間です。`;
+        document.getElementById('alarm-modal').classList.add('open');
 
         if ('Notification' in window && Notification.permission === 'granted') {
-          const names = pendingSlot.items.map(i => i.name).join('、');
-          new Notification(`お薬の時間です（${currentTimeStr}）`, {
-            body: `服用する薬: ${names}`,
-            tag: alarmKey
-          });
+          new Notification(`お薬の時間です（${curTime}）`, { body: names, tag: key });
         }
-        updateNextBanner();
       }
     }
   }
 
-  // 起動処理
+  function renderAll() {
+    renderMedCards();
+    renderTimeline();
+    if (document.getElementById('history-panel').style.display !== 'none') {
+      renderHistory();
+    }
+    updateHeaderUI();
+  }
+
   loadState();
-  renderPendingFixedTags();
   renderAll();
-  tickClockAndAlarms();
-  setInterval(tickClockAndAlarms, 1000);
+  tick();
+  setInterval(tick, 1000);
+})();
 </script>
 </body>
 </html>
